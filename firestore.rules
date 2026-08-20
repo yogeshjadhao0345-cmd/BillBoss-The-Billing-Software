@@ -1,0 +1,16 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Helper function to check authentication
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    // Default development rule allows read and write for authenticated users
+    // or public sandbox fallback
+    match /{document=**} {
+      allow read, write: if true;
+    }
+  }
+}
