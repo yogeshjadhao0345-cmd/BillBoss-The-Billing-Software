@@ -1,0 +1,161 @@
+{
+  "entities": {
+    "Invoice": {
+      "title": "Invoice",
+      "description": "Commercial billing invoice with line items, tax breakdown, customer information, payment status, and due date.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Unique identifier for the invoice" },
+        "invoiceNumber": { "type": "string", "description": "Formatted invoice number like INV-2026-1001" },
+        "customerId": { "type": "string", "description": "ID of the associated customer" },
+        "customerName": { "type": "string", "description": "Name of the customer or company" },
+        "customerEmail": { "type": "string", "format": "email", "description": "Customer contact email" },
+        "customerPhone": { "type": "string", "description": "Customer contact phone" },
+        "customerAddress": { "type": "string", "description": "Customer billing/shipping address" },
+        "customerGst": { "type": "string", "description": "Customer GST or Tax Identification number" },
+        "issueDate": { "type": "string", "description": "Invoice issue date YYYY-MM-DD" },
+        "dueDate": { "type": "string", "description": "Payment due date YYYY-MM-DD" },
+        "status": { "type": "string", "enum": ["draft", "sent", "pending", "paid", "overdue", "cancelled"], "description": "Current invoice settlement status" },
+        "subtotal": { "type": "number", "description": "Total amount before discount and tax" },
+        "discountTotal": { "type": "number", "description": "Total discount amount applied" },
+        "taxTotal": { "type": "number", "description": "Total GST/Sales tax applied" },
+        "shippingFee": { "type": "number", "description": "Shipping or logistics charge" },
+        "grandTotal": { "type": "number", "description": "Final invoice total amount" },
+        "amountPaid": { "type": "number", "description": "Total amount settled so far" },
+        "balanceDue": { "type": "number", "description": "Remaining unpaid balance" },
+        "notes": { "type": "string", "description": "Client notes or payment instructions" },
+        "terms": { "type": "string", "description": "Invoice legal terms and conditions" },
+        "createdAt": { "type": "string", "description": "ISO timestamp of invoice creation" },
+        "updatedAt": { "type": "string", "description": "ISO timestamp of last update" }
+      },
+      "required": ["id", "invoiceNumber", "customerId", "customerName", "customerEmail", "issueDate", "dueDate", "status", "grandTotal"]
+    },
+    "Customer": {
+      "title": "Customer",
+      "description": "Client profile with billing details, GSTIN, lifetime revenue, and outstanding receivables balance.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Unique customer ID" },
+        "name": { "type": "string", "description": "Client full name or primary contact" },
+        "companyName": { "type": "string", "description": "Company or business legal name" },
+        "email": { "type": "string", "format": "email", "description": "Primary email" },
+        "phone": { "type": "string", "description": "Phone number" },
+        "billingAddress": { "type": "string", "description": "Primary street address" },
+        "city": { "type": "string", "description": "City" },
+        "state": { "type": "string", "description": "State or province" },
+        "country": { "type": "string", "description": "Country" },
+        "postalCode": { "type": "string", "description": "Postal or ZIP code" },
+        "gstNumber": { "type": "string", "description": "Tax ID / GSTIN" },
+        "totalInvoiced": { "type": "number", "description": "Cumulative total invoiced to date" },
+        "outstandingBalance": { "type": "number", "description": "Current unpaid balance due" },
+        "createdAt": { "type": "string", "description": "Creation timestamp" },
+        "updatedAt": { "type": "string", "description": "Last modified timestamp" }
+      },
+      "required": ["id", "name", "email", "billingAddress"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Inventory catalog item with SKU, unit pricing, tax rate, stock quantity, and threshold alerts.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Unique product ID" },
+        "name": { "type": "string", "description": "Product or service name" },
+        "sku": { "type": "string", "description": "Stock Keeping Unit identifier" },
+        "category": { "type": "string", "description": "Product category" },
+        "unit": { "type": "string", "description": "Unit of measurement like pcs, hrs, kg" },
+        "costPrice": { "type": "number", "description": "Purchase cost per unit" },
+        "sellingPrice": { "type": "number", "description": "Selling price per unit before tax" },
+        "taxPercentage": { "type": "number", "description": "Applicable GST/Tax percentage" },
+        "stockQuantity": { "type": "number", "description": "Current in-stock count" },
+        "minStockAlert": { "type": "number", "description": "Low stock warning threshold" },
+        "hsnCode": { "type": "string", "description": "Harmonized System of Nomenclature code" },
+        "description": { "type": "string", "description": "Item specifications or details" },
+        "createdAt": { "type": "string", "description": "Creation timestamp" },
+        "updatedAt": { "type": "string", "description": "Last modified timestamp" }
+      },
+      "required": ["id", "name", "sku", "sellingPrice", "stockQuantity"]
+    },
+    "PaymentRecord": {
+      "title": "PaymentRecord",
+      "description": "Financial payment transaction record linked to an invoice or customer account.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Unique payment record ID" },
+        "receiptNumber": { "type": "string", "description": "Formal payment receipt voucher number" },
+        "invoiceId": { "type": "string", "description": "Linked invoice ID if applicable" },
+        "invoiceNumber": { "type": "string", "description": "Linked invoice number" },
+        "customerId": { "type": "string", "description": "Payer customer ID" },
+        "customerName": { "type": "string", "description": "Payer name" },
+        "amount": { "type": "number", "description": "Payment amount received" },
+        "paymentDate": { "type": "string", "description": "Transaction date YYYY-MM-DD" },
+        "paymentMode": { "type": "string", "enum": ["cash", "upi", "bank_transfer", "credit_card", "debit_card", "cheque", "stripe", "other"], "description": "Payment gateway or method" },
+        "transactionReference": { "type": "string", "description": "Bank transaction reference, UTR, or check number" },
+        "status": { "type": "string", "enum": ["completed", "pending", "failed"], "description": "Settlement state" },
+        "notes": { "type": "string", "description": "Payment notes" },
+        "createdAt": { "type": "string", "description": "ISO timestamp" }
+      },
+      "required": ["id", "receiptNumber", "amount", "paymentDate", "paymentMode", "status"]
+    },
+    "Expense": {
+      "title": "Expense",
+      "description": "Operating business outflow and overhead expense record.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Unique expense record ID" },
+        "title": { "type": "string", "description": "Expense title or item description" },
+        "category": { "type": "string", "description": "Expense category" },
+        "amount": { "type": "number", "description": "Expense amount" },
+        "date": { "type": "string", "description": "Date incurred YYYY-MM-DD" },
+        "vendor": { "type": "string", "description": "Merchant, supplier, or payee" },
+        "paymentMode": { "type": "string", "description": "Payment method used" },
+        "taxDeductible": { "type": "boolean", "description": "Whether eligible for tax write-off" },
+        "notes": { "type": "string", "description": "Additional notes" },
+        "createdAt": { "type": "string", "description": "ISO timestamp" }
+      },
+      "required": ["id", "title", "category", "amount", "date", "paymentMode"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Team member user account with role-based permissions and activity status.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Unique user ID" },
+        "name": { "type": "string", "description": "User display name" },
+        "email": { "type": "string", "format": "email", "description": "User email" },
+        "role": { "type": "string", "enum": ["admin", "manager", "accountant", "sales_staff", "staff"], "description": "Assigned access role" },
+        "department": { "type": "string", "description": "Assigned department" },
+        "jobTitle": { "type": "string", "description": "Job title or position" },
+        "status": { "type": "string", "enum": ["active", "invited", "disabled"], "description": "User status" },
+        "isOwner": { "type": "boolean", "description": "Whether this user is the primary workspace owner" },
+        "createdAt": { "type": "string", "description": "Creation timestamp" }
+      },
+      "required": ["id", "name", "email", "role", "status"]
+    }
+  },
+  "firestore": {
+    "/invoices/{invoiceId}": {
+      "schema": { "$ref": "#/entities/Invoice" },
+      "description": "Collection of all commercial invoices."
+    },
+    "/customers/{customerId}": {
+      "schema": { "$ref": "#/entities/Customer" },
+      "description": "Directory of all registered business clients and buyers."
+    },
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Catalog of all products and services with inventory counts."
+    },
+    "/payments/{paymentId}": {
+      "schema": { "$ref": "#/entities/PaymentRecord" },
+      "description": "Ledger of all customer payments and invoice settlements."
+    },
+    "/expenses/{expenseId}": {
+      "schema": { "$ref": "#/entities/Expense" },
+      "description": "Operating overhead and company expense receipts."
+    },
+    "/team_members/{memberId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Team member profiles and role-based permissions."
+    }
+  }
+}
